@@ -1,0 +1,34 @@
+-- ============================================================
+-- PRM Package File: prm.ipkg
+-- Idris 2 build configuration
+-- Author: Anna Monastyrska
+-- Maintainer: m26steph@uwaterloo.ca
+-- ============================================================
+package prm
+
+-- Package metadata
+name    = prm
+version = 0.1.0
+
+-- Authors and maintainer
+authors    = "Anna Monastyrska"
+maintainers = "m26steph@uwaterloo.ca"
+license    = "MIT"
+brief      = "Physical Recovery Manager — Formally verified revenue engine"
+
+-- Source directories
+sourcedir  = "src"
+
+-- All modules that are part of this package
+modules =
+  Types,
+  Revenue,
+  DORSUS,
+  Main
+
+-- Proof modules (separate directory but same compilation unit)
+-- In practice, proofs/ is included in the build via:
+--   idris2 --source-dir src:proofs --build prm.ipkg
+
+-- Idris 2 options
+opts = "--total"    -- enforce totality checking globally
